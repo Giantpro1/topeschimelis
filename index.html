@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Topes Chimelis y Más — Vega Baja, Puerto Rico</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Tenor+Sans&family=DM+Sans:wght@200;300;400;500&display=swap" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+  <style>
+    :root{
+      --navy:#0d1b3e;
+      --navy2:#111f45;
+      --navy3:#162248;
+      --navy4:#1c2a55;
+      --gold:#c9a84c;
+      --gold2:#e8c97a;
+      --gold-dim:rgba(201,168,76,0.1);
+      --gold-border:rgba(201,168,76,0.2);
+      --cream:#f5f0e8;
+      --white:#fafaf8;
+      --on-dark:rgba(245,240,232,0.82);
+      --muted:rgba(245,240,232,0.42);
+      --border:rgba(255,255,255,0.06);
+    }
+    *{margin:0;padding:0;box-sizing:border-box;}
+    html{scroll-behavior:smooth;}
+    body{background:var(--navy);color:var(--cream);font-family:'DM Sans',sans-serif;font-weight:300;overflow-x:hidden;cursor:none;}
+
+    /* CURSOR */
+    #cur{width:9px;height:9px;background:var(--gold);border-radius:50%;position:fixed;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform 0.15s;}
+    #cur-r{width:34px;height:34px;border:1px solid rgba(201,168,76,0.45);border-radius:50%;position:fixed;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all 0.1s;}
+
+    /* LANG BAR */
+    #lb{position:fixed;top:0;left:0;right:0;z-index:1100;background:var(--navy);border-bottom:1px solid var(--border);padding:5px 40px;display:flex;justify-content:space-between;align-items:center;}
+    .lb-l{font-family:'Tenor Sans',sans-serif;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--muted);}
+    .lb-l i{color:var(--gold);margin-right:8px;}
+    .lbtn{background:none;border:1px solid transparent;color:var(--muted);font-family:'Tenor Sans',sans-serif;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;padding:3px 12px;cursor:pointer;border-radius:2px;transition:all 0.2s;}
+    .lbtn.active{border-color:var(--gold);color:var(--gold);}
+    .lbtn:hover:not(.active){color:var(--cream);}
+
+    /* NAVBAR */
+    #nav{position:fixed;top:29px;left:0;right:0;z-index:1000;padding:20px 40px;display:flex;justify-content:space-between;align-items:center;transition:all 0.4s;}
+    #nav.s{background:rgba(13,27,62,0.97);backdrop-filter:blur(20px);padding:13px 40px;border-bottom:1px solid var(--border);}
+    .nlogo{text-decoration:none;display:flex;align-items:center;gap:14px;}
+    .nlogo-box{width:36px;height:36px;background:var(--navy3);border:1px solid var(--gold-border);display:flex;align-items:center;justify-content:center;}
+    .nlogo-tc{font-family:'Tenor Sans',sans-serif;font-size:13px;font-weight:700;color:var(--gold);letter-spacing:0.08em;}
+    .nlogo-name{font-family:'Libre Baskerville',serif;font-size:17px;font-weight:700;color:var(--white);letter-spacing:0.05em;}
+    .nlogo-sub{font-size:9px;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);display:block;margin-top:-2px;font-family:'Tenor Sans',sans-serif;}
+    .nlinks{display:flex;gap:32px;list-style:none;align-items:center;}
+    .nlinks a{color:var(--on-dark);text-decoration:none;font-family:'Tenor Sans',sans-serif;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;transition:color 0.2s;position:relative;}
+    .nlinks a::after{content:'';position:absolute;bottom:-4px;left:0;right:0;height:1px;background:var(--gold);transform:scaleX(0);transition:transform 0.3s;}
+    .nlinks a:hover{color:var(--gold);}
+    .nlinks a:hover::after{transform:scaleX(1);}
+    .ncta{background:transparent!important;border:1px solid var(--gold)!important;color:var(--gold)!important;padding:9px 22px!important;font-family:'Tenor Sans',sans-serif!important;font-size:11px!important;letter-spacing:0.16em!important;text-transform:uppercase!important;transition:all 0.3s!important;}
+    .ncta::after{display:none!important;}
+    .ncta:hover{background:var(--gold)!important;color:var(--navy)!important;}
+
+    /* HERO */
+    #hero{height:100vh;position:relative;overflow:hidden;display:flex;align-items:center;}
+    .hero-bg{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform 10s ease;}
+    .hero-bg.loaded{transform:scale(1.05);}
+    .hero-ov{position:absolute;inset:0;background:linear-gradient(110deg,rgba(13,27,62,0.94) 0%,rgba(13,27,62,0.72) 55%,rgba(13,27,62,0.35) 100%);}
+    .hc{position:relative;z-index:2;padding-top:80px;}
+    .h-line{width:48px;height:1px;background:var(--gold);margin-bottom:26px;}
+    .h-ey{font-family:'Tenor Sans',sans-serif;font-size:11px;letter-spacing:0.28em;text-transform:uppercase;color:var(--gold);margin-bottom:18px;}
+    .h-title{font-family:'Libre Baskerville',serif;font-size:clamp(50px,7.5vw,108px);font-weight:700;line-height:0.9;letter-spacing:-0.02em;color:var(--white);margin-bottom:10px;}
+    .h-title i{font-style:italic;font-weight:400;color:var(--gold);}
+    .h-tag{font-family:'Libre Baskerville',serif;font-size:clamp(13px,1.8vw,18px);font-weight:400;font-style:italic;color:var(--on-dark);margin-bottom:38px;max-width:460px;line-height:1.7;}
+    .h-btns{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:60px;}
+    .btn-g{background:var(--gold);color:var(--navy);padding:14px 34px;border:none;font-family:'Tenor Sans',sans-serif;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;text-decoration:none;display:inline-flex;align-items:center;gap:10px;transition:all 0.3s;cursor:pointer;}
+    .btn-g:hover{background:var(--gold2);color:var(--navy);transform:translateY(-2px);}
+    .btn-wh{background:transparent;color:var(--white);border:1px solid rgba(255,255,255,0.28);padding:13px 28px;font-family:'Tenor Sans',sans-serif;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;text-decoration:none;display:inline-flex;align-items:center;gap:10px;transition:all 0.3s;}
+    .btn-wh:hover{border-color:var(--gold);color:var(--gold);}
+    .h-scroll{display:flex;align-items:center;gap:12px;font-family:'Tenor Sans',sans-serif;font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);}
+    .h-scroll-line{width:38px;height:1px;background:rgba(255,255,255,0.15);position:relative;overflow:hidden;}
+    .h-scroll-line::after{content:'';position:absolute;width:100%;height:100%;background:var(--gold);animation:sl 2.2s ease-in-out infinite;}
+    @keyframes sl{0%{transform:translateX(-100%)}50%{transform:translateX(0)}100%{transform:translateX(100%)}}
+    .h-stats{position:absolute;bottom:0;left:0;right:0;z-index:3;background:rgba(13,27,62,0.88);backdrop-filter:blur(14px);border-top:1px solid var(--border);padding:22px 60px;display:flex;}
+    .hst{flex:1;padding:0 36px;border-right:1px solid var(--border);}
+    .hst:first-child{padding-left:0;}
+    .hst:last-child{border-right:none;}
+    .hst-n{font-family:'Libre Baskerville',serif;font-size:34px;font-weight:700;color:var(--gold);line-height:1;}
+    .hst-l{font-family:'Tenor Sans',sans-serif;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:var(--muted);margin-top:5px;}
+
+    /* MARQUEE */
+    .mq-wrap{background:var(--gold);padding:12px 0;overflow:hidden;white-space:nowrap;}
+    .mq-track{display:inline-flex;animation:mq 26s linear infinite;}
+    .mq-i{font-family:'Tenor Sans',sans-serif;font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:var(--navy);padding:0 28px;}
+    .mq-d{color:rgba(13,27,62,0.3);padding:0 6px;font-size:8px;}
+    @keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+    /* SECTIONS */
+    section{padding:108px 0;}
+    .ey{font-family:'Tenor Sans',sans-serif;font-size:10px;letter-spacing:0.28em;text-transform:uppercase;color:var(--gold);margin-bottom:14px;display:flex;align-items:center;gap:14px;}
+    .ey::before{content:'';width:32px;height:1px;background:var(--gold);}
+    .stitle{font-family:'Libre Baskerville',serif;font-size:clamp(32px,4.5vw,58px);font-weight:700;line-height:1.0;color:var(--white);letter-spacing:-0.01em;}
+    .stitle i{font-style:italic;font-weight:400;color:var(--gold);}
+    .sbody{font-size:15px;color:var(--on-dark);line-height:1.9;max-width:500px;}
+
+    /* ABOUT */
+    #about{background:var(--navy2);}
+    .ab-bignumber{font-family:'Libre Baskerville',serif;font-size:130px;font-weight:700;line-height:1;color:rgba(201,168,76,0.05);position:absolute;top:-24px;left:-12px;pointer-events:none;letter-spacing:-0.04em;}
+    .ab-quote{border-left:2px solid var(--gold);padding:18px 26px;font-family:'Libre Baskerville',serif;font-size:17px;font-style:italic;color:var(--cream);line-height:1.7;margin:32px 0;background:var(--gold-dim);}
+    .feat{display:flex;gap:16px;align-items:flex-start;margin-bottom:22px;padding-bottom:22px;border-bottom:1px solid var(--border);}
+    .feat:last-child{border:none;margin:0;padding:0;}
+    .feat-n{font-family:'Libre Baskerville',serif;font-size:12px;font-weight:700;color:var(--gold);opacity:0.5;flex-shrink:0;padding-top:2px;letter-spacing:0.06em;}
+    .feat-t{font-family:'Tenor Sans',sans-serif;font-size:13px;letter-spacing:0.1em;text-transform:uppercase;color:var(--white);margin-bottom:5px;}
+    .feat-d{font-size:13px;color:var(--on-dark);line-height:1.7;}
+    .about-img-wrap{position:relative;min-height:520px;}
+    .about-img-main{width:100%;height:520px;object-fit:cover;display:block;}
+    .about-img-over{position:absolute;bottom:-28px;left:-28px;width:52%;border:4px solid var(--navy2);object-fit:cover;height:200px;}
+    .yrs-badge{position:absolute;top:28px;right:-18px;background:var(--gold);width:96px;height:96px;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+    .yrs-n{font-family:'Libre Baskerville',serif;font-size:30px;font-weight:700;color:var(--navy);line-height:1;}
+    .yrs-l{font-family:'Tenor Sans',sans-serif;font-size:9px;letter-spacing:0.14em;text-transform:uppercase;color:var(--navy);margin-top:3px;}
+
+    /* SERVICES */
+    #services{background:var(--navy);}
+    .srv-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);}
+    .sc{background:var(--navy);padding:40px 32px;transition:all 0.35s;position:relative;overflow:hidden;}
+    .sc::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--gold);transform:scaleX(0);transition:transform 0.4s;}
+    .sc:hover{background:var(--navy2);}
+    .sc:hover::after{transform:scaleX(1);}
+    .sc-n{font-family:'Libre Baskerville',serif;font-size:48px;font-weight:700;color:rgba(201,168,76,0.07);line-height:1;margin-bottom:20px;}
+    .sc-img{width:100%;height:180px;object-fit:cover;margin-bottom:20px;transition:transform 0.6s;}
+    .sc:hover .sc-img{transform:scale(1.04);}
+    .sc-name{font-family:'Tenor Sans',sans-serif;font-size:14px;letter-spacing:0.1em;text-transform:uppercase;color:var(--white);margin-bottom:10px;}
+    .sc-desc{font-size:13px;color:var(--on-dark);line-height:1.8;margin-bottom:18px;}
+    .sc-link{font-family:'Tenor Sans',sans-serif;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:var(--gold);text-decoration:none;display:flex;align-items:center;gap:8px;transition:gap 0.2s;}
+    .sc-link:hover{gap:14px;color:var(--gold2);}
+
+    /* GALLERY */
+    #gallery{background:var(--navy2);padding-bottom:0;}
+    .gal-head{padding-bottom:56px;}
+    .masonry{display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:auto;gap:3px;}
+    .gi{overflow:hidden;position:relative;background:var(--navy3);}
+    .gi:nth-child(1){grid-column:span 7;grid-row:span 2;min-height:520px;}
+    .gi:nth-child(2){grid-column:span 5;min-height:258px;}
+    .gi:nth-child(3){grid-column:span 5;min-height:258px;}
+    .gi:nth-child(4){grid-column:span 4;min-height:290px;}
+    .gi:nth-child(5){grid-column:span 4;min-height:290px;}
+    .gi:nth-child(6){grid-column:span 4;min-height:290px;}
+    .gi-img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.7s ease;}
+    .gi:hover .gi-img{transform:scale(1.06);}
+    .gi-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(13,27,62,0.9) 0%,transparent 55%);opacity:0;transition:opacity 0.35s;display:flex;align-items:flex-end;padding:22px;}
+    .gi:hover .gi-ov{opacity:1;}
+    .gi-tag{font-family:'Tenor Sans',sans-serif;font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold);background:rgba(13,27,62,0.75);border:1px solid var(--gold-border);padding:5px 14px;}
+
+    /* BOOKING */
+    #booking{background:var(--navy);}
+    .bk-wrap{background:var(--navy2);border:1px solid var(--border);padding:52px;}
+    .bk-steps{display:flex;gap:0;margin-bottom:40px;border-bottom:1px solid var(--border);padding-bottom:28px;}
+    .bk-step-tab{flex:1;text-align:center;padding:12px;cursor:pointer;position:relative;transition:all 0.3s;}
+    .bk-step-tab::after{content:'';position:absolute;bottom:-29px;left:0;right:0;height:2px;background:var(--gold);transform:scaleX(0);transition:transform 0.3s;}
+    .bk-step-tab.active::after{transform:scaleX(1);}
+    .bk-step-num{font-family:'Libre Baskerville',serif;font-size:22px;font-weight:700;color:var(--muted);transition:color 0.3s;}
+    .bk-step-tab.active .bk-step-num,.bk-step-tab.done .bk-step-num{color:var(--gold);}
+    .bk-step-tab.done .bk-step-num{color:rgba(201,168,76,0.4);}
+    .bk-step-lbl{font-family:'Tenor Sans',sans-serif;font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);margin-top:4px;transition:color 0.3s;}
+    .bk-step-tab.active .bk-step-lbl{color:var(--on-dark);}
+    .bk-panel{display:none;}
+    .bk-panel.active{display:block;}
+    .bk-title{font-family:'Libre Baskerville',serif;font-size:26px;font-weight:700;color:var(--white);margin-bottom:6px;}
+    .bk-sub{font-size:13px;color:var(--muted);margin-bottom:28px;}
+
+    /* Service selector */
+    .srv-sel-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:24px;}
+    .srv-opt{background:var(--navy);border:1px solid var(--border);padding:16px 18px;cursor:pointer;transition:all 0.25s;display:flex;align-items:center;gap:14px;}
+    .srv-opt:hover,.srv-opt.picked{border-color:var(--gold-border);background:var(--gold-dim);}
+    .srv-opt.picked{border-color:var(--gold);}
+    .srv-opt-icon{font-size:22px;flex-shrink:0;}
+    .srv-opt-name{font-family:'Tenor Sans',sans-serif;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:var(--white);margin-bottom:3px;}
+    .srv-opt-price{font-size:12px;color:var(--muted);}
+    .srv-opt-check{width:18px;height:18px;border:1px solid var(--border);border-radius:50%;margin-left:auto;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all 0.25s;}
+    .srv-opt.picked .srv-opt-check{background:var(--gold);border-color:var(--gold);color:var(--navy);font-size:10px;}
+
+    /* Calendar */
+    .cal-nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;}
+    .cal-month-label{font-family:'Libre Baskerville',serif;font-size:18px;font-weight:700;color:var(--white);}
+    .cal-arrow{background:none;border:1px solid var(--border);color:var(--on-dark);width:32px;height:32px;cursor:pointer;transition:all 0.2s;display:flex;align-items:center;justify-content:center;font-size:14px;}
+    .cal-arrow:hover{border-color:var(--gold);color:var(--gold);}
+    .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-bottom:24px;}
+    .cal-dl{text-align:center;font-family:'Tenor Sans',sans-serif;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);padding:6px 0;}
+    .cal-cell{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:4px;font-size:13px;font-weight:500;cursor:pointer;transition:all 0.2s;color:var(--on-dark);border:1px solid transparent;}
+    .cal-cell:hover:not(.dis):not(.emp){border-color:var(--gold-border);color:var(--gold);background:var(--gold-dim);}
+    .cal-cell.sel{background:var(--gold);color:var(--navy);border-color:var(--gold);font-weight:700;}
+    .cal-cell.dis{color:rgba(245,240,232,0.15);cursor:not-allowed;}
+    .cal-cell.tod{border-color:rgba(201,168,76,0.35);}
+    .cal-cell.emp{cursor:default;}
+    .cal-note{font-size:11px;color:var(--muted);font-family:'Tenor Sans',sans-serif;letter-spacing:0.08em;margin-bottom:20px;}
+
+    /* Time slots */
+    .time-head{font-family:'Tenor Sans',sans-serif;font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);margin-bottom:12px;}
+    .time-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:24px;}
+    .tslot{padding:11px 8px;text-align:center;border:1px solid var(--border);font-size:12px;font-weight:500;color:var(--on-dark);cursor:pointer;transition:all 0.2s;background:var(--navy);font-family:'DM Sans',sans-serif;}
+    .tslot:hover:not(.tkn){border-color:var(--gold-border);color:var(--gold);background:var(--gold-dim);}
+    .tslot.sel{background:var(--gold);color:var(--navy);border-color:var(--gold);font-weight:700;}
+    .tslot.tkn{background:rgba(255,255,255,0.02);color:rgba(245,240,232,0.15);cursor:not-allowed;text-decoration:line-through;font-size:11px;}
+
+    /* Form */
+    .fl{font-family:'Tenor Sans',sans-serif;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;display:block;}
+    .fi{background:var(--navy);border:1px solid var(--border);color:var(--cream);padding:13px 16px;font-family:'DM Sans',sans-serif;font-size:14px;width:100%;transition:border-color 0.2s;border-radius:0;}
+    .fi:focus{outline:none;border-color:var(--gold-border);}
+    .fi::placeholder{color:rgba(245,240,232,0.2);}
+    select.fi option{background:var(--navy);}
+    textarea.fi{resize:vertical;min-height:100px;}
+
+    /* Confirmation summary */
+    .sum-card{background:var(--navy3);border:1px solid var(--border);padding:28px;}
+    .sum-row{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid var(--border);}
+    .sum-row:last-child{border:none;padding-top:18px;}
+    .sum-l{font-family:'Tenor Sans',sans-serif;font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);}
+    .sum-v{font-size:14px;font-weight:500;color:var(--cream);}
+    .sum-row.total .sum-l{color:var(--cream);font-size:11px;font-weight:600;}
+    .sum-row.total .sum-v{font-family:'Libre Baskerville',serif;font-size:22px;font-weight:700;color:var(--gold);}
+    .bk-nav{display:flex;gap:12px;margin-top:28px;}
+    .btn-back{background:transparent;border:1px solid var(--border);color:var(--on-dark);padding:12px 22px;font-family:'Tenor Sans',sans-serif;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;cursor:pointer;transition:all 0.2s;}
+    .btn-back:hover{border-color:var(--gold-border);color:var(--gold);}
+    .confirmed{display:none;text-align:center;padding:48px 20px;}
+    .conf-icon{width:72px;height:72px;background:var(--gold);display:flex;align-items:center;justify-content:center;font-size:28px;color:var(--navy);margin:0 auto 24px;animation:pop 0.5s cubic-bezier(0.34,1.56,0.64,1);}
+    @keyframes pop{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+    .conf-title{font-family:'Libre Baskerville',serif;font-size:32px;font-weight:700;color:var(--white);margin-bottom:12px;}
+
+    /* Booking sidebar */
+    .bk-info{background:var(--navy3);border:1px solid var(--border);padding:36px;}
+    .bk-info-title{font-family:'Tenor Sans',sans-serif;font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold);margin-bottom:22px;}
+    .bkwhy{display:flex;gap:14px;align-items:flex-start;margin-bottom:20px;padding-bottom:20px;border-bottom:1px solid var(--border);}
+    .bkwhy:last-child{border:none;margin:0;padding:0;}
+    .bkwhy-icon{width:38px;height:38px;background:var(--gold-dim);border:1px solid var(--gold-border);display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--gold);flex-shrink:0;}
+    .bkwhy-t{font-family:'Tenor Sans',sans-serif;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:var(--white);margin-bottom:4px;}
+    .bkwhy-d{font-size:12px;color:var(--muted);line-height:1.6;}
+    .wa-cta{background:linear-gradient(135deg,#25D366,#1aad52);padding:26px 32px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;margin-top:16px;}
+    .wa-cta-txt{font-family:'Libre Baskerville',serif;font-size:18px;font-weight:400;font-style:italic;color:#fff;}
+    .btn-wa{background:#fff;color:#1aad52;padding:11px 24px;font-family:'Tenor Sans',sans-serif;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:all 0.25s;}
+    .btn-wa:hover{background:#f0fff4;color:#1aad52;transform:scale(1.02);}
+
+    /* SHOWROOM CTA */
+    #showroom{background:url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1800&q=80&fit=crop') center/cover fixed;position:relative;padding:130px 0;}
+    #showroom::before{content:'';position:absolute;inset:0;background:rgba(13,27,62,0.9);}
+    .shc{position:relative;z-index:2;text-align:center;}
+    .sh-title{font-family:'Libre Baskerville',serif;font-size:clamp(36px,5vw,68px);font-weight:700;color:var(--white);margin-bottom:18px;letter-spacing:-0.01em;}
+    .sh-title i{font-style:italic;font-weight:400;color:var(--gold);}
+    .sh-sub{font-size:15px;color:var(--on-dark);max-width:500px;margin:0 auto 36px;line-height:1.9;}
+    .sh-details{display:flex;gap:44px;justify-content:center;flex-wrap:wrap;margin-bottom:44px;}
+    .shd{text-align:center;}
+    .shd-icon{font-size:22px;color:var(--gold);margin-bottom:8px;}
+    .shd-lbl{font-family:'Tenor Sans',sans-serif;font-size:9px;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);margin-bottom:4px;}
+    .shd-val{font-size:13px;color:var(--cream);}
+
+    /* FOOTER */
+    footer{background:var(--navy);border-top:1px solid var(--border);padding:56px 0 26px;}
+    .ft-n{font-family:'Libre Baskerville',serif;font-size:22px;font-weight:700;color:var(--white);}
+    .ft-n span{color:var(--gold);}
+    .ft-sub{font-family:'Tenor Sans',sans-serif;font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);margin-top:6px;}
+    .ft-links{list-style:none;display:flex;gap:24px;flex-wrap:wrap;}
+    .ft-links a{font-family:'Tenor Sans',sans-serif;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color 0.2s;}
+    .ft-links a:hover{color:var(--gold);}
+    .ft-hr{border-color:var(--border);margin:36px 0 18px;}
+    .ft-cp{font-family:'Tenor Sans',sans-serif;font-size:11px;letter-spacing:0.06em;color:rgba(245,240,232,0.18);}
+    .ft-soc a{color:var(--muted);font-size:18px;margin-left:14px;transition:color 0.2s;}
+    .ft-soc a:hover{color:var(--gold);}
+
+    /* MOBILE */
+    @media(max-width:991px){
+      #nav{padding:12px 20px;}#nav.s{padding:10px 20px;}
+      .nlinks{display:none;}
+      .srv-grid{grid-template-columns:1fr 1fr;}
+      .h-stats{padding:18px;gap:0;}
+      .hst{padding:0 14px;}
+      .masonry .gi:nth-child(1){grid-column:span 12;min-height:260px;}
+      .masonry .gi:nth-child(2),.masonry .gi:nth-child(3){grid-column:span 6;min-height:190px;}
+      .masonry .gi:nth-child(4),.masonry .gi:nth-child(5),.masonry .gi:nth-child(6){grid-column:span 12;min-height:190px;}
+      .bk-wrap{padding:24px 18px;}
+      .srv-sel-grid{grid-template-columns:1fr;}
+      .time-grid{grid-template-columns:repeat(3,1fr);}
+      .about-img-over{display:none;}
+      .yrs-badge{right:8px;}
+    }
+    @media(max-width:575px){
+      .srv-grid{grid-template-columns:1fr;}
+      .h-stats{flex-wrap:wrap;}
+      .hst{border-right:none;border-bottom:1px solid var(--border);padding:12px 0;}
+    }
+
+    /* FADE */
+    .fu{opacity:0;transform:translateY(26px);transition:opacity 0.75s ease,transform 0.75s ease;}
+    .fu.v{opacity:1;transform:none;}
+    .d1{transition-delay:0.1s}.d2{transition-delay:0.2s}.d3{transition-delay:0.3s}.d4{transition-delay:0.4s}
+
+    /* HERO ENTRANCE */
+    .hc>*{opacity:0;transform:translateY(28px);animation:hi 0.9s ease forwards;}
+    .hc>*:nth-child(1){animation-delay:0.15s}
+    .hc>*:nth-child(2){animation-delay:0.3s}
+    .hc>*:nth-child(3){animation-delay:0.45s}
+    .hc>*:nth-child(4){animation-delay:0.6s}
+    .hc>*:nth-child(5){animation-delay:0.75s}
+    .hc>*:nth-child(6){animation-delay:0.9s}
+    @keyframes hi{to{opacity:1;transform:translateY(0)}}
+  </style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="cur-r"></div>
+
+<!-- LANG BAR -->
+<div id="lb">
+  <span class="lb-l"><i class="bi bi-geo-alt-fill"></i><span data-i18n="loc">Carr 2 km 42.6, Vega Baja, Puerto Rico</span></span>
+  <div style="display:flex;gap:4px;">
+    <button class="lbtn active" onclick="setLang('es')" id="btn-es">ES</button>
+    <span style="color:var(--border);font-size:10px">|</span>
+    <button class="lbtn" onclick="setLang('en')" id="btn-en">EN</button>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav id="nav">
+  <a href="#hero" class="nlogo">
+    <div class="nlogo-box"><span class="nlogo-tc">TC</span></div>
+    <div>
+      <span class="nlogo-name">Topes Chimelis</span>
+      <span class="nlogo-sub" data-i18n="nsub">y Más — Vega Baja, PR</span>
+    </div>
+  </a>
+  <ul class="nlinks">
+    <li><a href="#about" data-i18n="n1">Nosotros</a></li>
+    <li><a href="#services" data-i18n="n2">Servicios</a></li>
+    <li><a href="#gallery" data-i18n="n3">Proyectos</a></li>
+    <li><a href="#booking" data-i18n="n4">Citas</a></li>
+    <li><a href="#booking" class="ncta" data-i18n="n5">Cotización</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg" id="hbg"></div>
+  <div class="hero-ov"></div>
+  <div class="container hc">
+    <div class="h-line"></div>
+    <p class="h-ey" data-i18n="hey">Topes · Cocinas · Baños · Closets · Tiling</p>
+    <h1 class="h-title">
+      <span data-i18n="h1">Calidad</span><br>
+      <i data-i18n="h2">sin igual</i><br>
+      <span data-i18n="h3">en Puerto Rico</span>
+    </h1>
+    <p class="h-tag" data-i18n="htag">"Nuestra calidad en los trabajos siempre es nuestro mejor servicio."</p>
+    <div class="h-btns">
+      <a href="#booking" class="btn-g" data-i18n="hb1"><i class="bi bi-calendar-check"></i> Agendar Cita</a>
+      <a href="#gallery" class="btn-wh" data-i18n="hb2">Ver Proyectos →</a>
+    </div>
+    <div class="h-scroll">
+      <div class="h-scroll-line"></div>
+      <span data-i18n="hscroll">Descubre más</span>
+    </div>
+  </div>
+  <div class="h-stats">
+    <div class="hst"><div class="hst-n">9+</div><div class="hst-l" data-i18n="st1">Años en el Mercado</div></div>
+    <div class="hst"><div class="hst-n">14K</div><div class="hst-l" data-i18n="st2">Seguidores en Facebook</div></div>
+    <div class="hst"><div class="hst-n">100%</div><div class="hst-l" data-i18n="st3">Calidad Garantizada</div></div>
+    <div class="hst"><div class="hst-n">PR</div><div class="hst-l" data-i18n="st4">Orgullosamente Local</div></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="mq-wrap">
+  <div class="mq-track">
+    <span class="mq-i" data-i18n="mq1">Topes de Cuarzo</span><span class="mq-d">◆</span>
+    <span class="mq-i" data-i18n="mq2">Superficie Sólida</span><span class="mq-d">◆</span>
+    <span class="mq-i" data-i18n="mq3">Muebles de Baño</span><span class="mq-d">◆</span>
+    <span class="mq-i">Topes Chimelis</span><span class="mq-d">◆</span>
+    <span class="mq-i" data-i18n="mq4">Cocinas PVC</span><span class="mq-d">◆</span>
+    <span class="mq-i" data-i18n="mq5">Tiling & Pisos</span><span class="mq-d">◆</span>
+    <span class="mq-i" data-i18n="mq6">Vega Baja, PR</span><span class="mq-d">◆</span>
+    <span class="mq-i" data-i18n="mq1">Topes de Cuarzo</span><span class="mq-d">◆</span>
+    <span class="mq-i" data-i18n="mq2">Superficie Sólida</span><span class="mq-d">◆</span>
+    <span class="mq-i" data-i18n="mq3">Muebles de Baño</span><span class="mq-d">◆</span>
+    <span class="mq-i">Topes Chimelis</span><span class="mq-d">◆</span>
+    <span class="mq-i" data-i18n="mq4">Cocinas PVC</span><span class="mq-d">◆</span>
+    <span class="mq-i" data-i18n="mq5">Tiling & Pisos</span><span class="mq-d">◆</span>
+    <span class="mq-i" data-i18n="mq6">Vega Baja, PR</span><span class="mq-d">◆</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-6 fu">
+        <div style="position:relative;">
+          <div class="ab-bignumber">09</div>
+          <p class="ey" data-i18n="ab_ey">Nuestra Historia</p>
+          <h2 class="stitle" data-i18n="ab_title">Expertos en <i>transformar</i><br>espacios desde 2016</h2>
+          <div class="ab-quote" data-i18n="ab_q">"Nuestra calidad en los trabajos siempre es nuestro mejor servicio — y eso nunca cambia."</div>
+          <p class="sbody" data-i18n="ab_body">Somos expertos en todo tipo de trabajo de cocinas, baños y closets en PVC. Nuestra especialidad son los topes en cuarzo, superficie sólida y tiling de alta gama. Desde 2016 llevamos calidad y excelencia a cada hogar en Puerto Rico.</p>
+          <div class="mt-4"><a href="#booking" class="btn-g mt-4" data-i18n="ab_cta">Agendar Cita →</a></div>
+        </div>
+      </div>
+      <div class="col-lg-6 fu d2">
+        <div class="about-img-wrap">
+          <img id="ab-img-main" src="" alt="Trabajo de Topes Chimelis" class="about-img-main"/>
+          <img id="ab-img-over" src="" alt="Detalle" class="about-img-over"/>
+          <div class="yrs-badge"><div class="yrs-n">9+</div><div class="yrs-l" data-i18n="yrs">Años</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="row mt-5 pt-4 g-4" style="border-top:1px solid var(--border);">
+      <div class="col-md-4 fu d1">
+        <div class="feat"><div class="feat-n">01</div><div><div class="feat-t" data-i18n="f1t">Showroom Físico</div><div class="feat-d" data-i18n="f1d">Visita nuestro showroom en Vega Baja. Mercancía lista para llevar el mismo día.</div></div></div>
+      </div>
+      <div class="col-md-4 fu d2">
+        <div class="feat"><div class="feat-n">02</div><div><div class="feat-t" data-i18n="f2t">Amplio Inventario</div><div class="feat-d" data-i18n="f2d">Topes, muebles de baño, closets, tiles y más en variedad de colores y estilos.</div></div></div>
+      </div>
+      <div class="col-md-4 fu d3">
+        <div class="feat"><div class="feat-n">03</div><div><div class="feat-t" data-i18n="f3t">Instalación Profesional</div><div class="feat-d" data-i18n="f3d">De la medición a la instalación final. Nuestro equipo se encarga de todo.</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container mb-5">
+    <div class="row">
+      <div class="col-lg-6 fu">
+        <p class="ey" data-i18n="sv_ey">Especialidades</p>
+        <h2 class="stitle" data-i18n="sv_title">Lo que <i>hacemos</i> mejor</h2>
+      </div>
+      <div class="col-lg-5 offset-lg-1 d-flex align-items-end fu d2">
+        <p class="sbody" data-i18n="sv_sub">Cuatro especialidades bajo un mismo techo — calidad premium, instalación profesional y resultados que duran.</p>
+      </div>
+    </div>
+  </div>
+  <div class="container-fluid px-0">
+    <div class="srv-grid">
+      <div class="sc fu">
+        <div class="sc-n">01</div>
+        <img id="sc-img1" src="" alt="Topes de Cuarzo" class="sc-img"/>
+        <div class="sc-name" data-i18n="s1n">Topes en Cuarzo & Superficie Sólida</div>
+        <div class="sc-desc" data-i18n="s1d">Nuestra especialidad. Amplia variedad de colores y estilos. Instalación profesional incluida. Cotización sin compromiso.</div>
+        <a href="#booking" class="sc-link" data-i18n="scta">Solicitar cotización <i class="bi bi-arrow-right"></i></a>
+      </div>
+      <div class="sc fu d1">
+        <div class="sc-n">02</div>
+        <img id="sc-img2" src="" alt="Muebles de Baño" class="sc-img"/>
+        <div class="sc-name" data-i18n="s2n">Muebles de Baño en PVC</div>
+        <div class="sc-desc" data-i18n="s2d">Muebles de baño en PVC en varios colores y estilos. Resistentes a la humedad, elegantes y duraderos.</div>
+        <a href="#booking" class="sc-link" data-i18n="scta">Solicitar cotización <i class="bi bi-arrow-right"></i></a>
+      </div>
+      <div class="sc fu d2">
+        <div class="sc-n">03</div>
+        <img id="sc-img3" src="" alt="Cocinas PVC" class="sc-img"/>
+        <div class="sc-name" data-i18n="s3n">Cocinas & Closets en PVC</div>
+        <div class="sc-desc" data-i18n="s3d">Cocinas y closets en PVC de alta calidad. Diseños modernos y colores variados para cada hogar.</div>
+        <a href="#booking" class="sc-link" data-i18n="scta">Solicitar cotización <i class="bi bi-arrow-right"></i></a>
+      </div>
+      <div class="sc fu d3">
+        <div class="sc-n">04</div>
+        <img src="https://images.unsplash.com/photo-1584622781564-1d987f7333c1?w=600&q=80&fit=crop" alt="Tiling" class="sc-img"/>
+        <div class="sc-name" data-i18n="s4n">Tiling & Instalación de Pisos</div>
+        <div class="sc-desc" data-i18n="s4d">Instalación profesional de tiles para baños, cocinas y pisos. Trae tu diseño o escoge entre nuestra selección de mármol y porcelana.</div>
+        <a href="#booking" class="sc-link" data-i18n="scta">Solicitar cotización <i class="bi bi-arrow-right"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="container gal-head">
+    <div class="row">
+      <div class="col-lg-6 fu">
+        <p class="ey" data-i18n="gal_ey">Proyectos Realizados</p>
+        <h2 class="stitle" data-i18n="gal_title">Nuestro trabajo<br><i>habla por sí solo</i></h2>
+      </div>
+      <div class="col-lg-5 offset-lg-1 d-flex align-items-end fu d2">
+        <p class="sbody" data-i18n="gal_sub">Fotos reales de proyectos completados por nuestro equipo. Cada imagen es el trabajo de Topes Chimelis.</p>
+      </div>
+    </div>
+  </div>
+  <div class="masonry fu">
+    <div class="gi"><img id="g1" src="" class="gi-img" alt="Cocina completa"/><div class="gi-ov"><span class="gi-tag" data-i18n="gt1">Cocina Completa</span></div></div>
+    <div class="gi"><img id="g2" src="" class="gi-img" alt="Cocina con tope"/><div class="gi-ov"><span class="gi-tag" data-i18n="gt2">Topes de Cuarzo</span></div></div>
+    <div class="gi"><img id="g3" src="" class="gi-img" alt="Vista completa"/><div class="gi-ov"><span class="gi-tag" data-i18n="gt3">Cocinas PVC</span></div></div>
+    <div class="gi"><img id="g4" src="" class="gi-img" alt="Baño de mármol"/><div class="gi-ov"><span class="gi-tag" data-i18n="gt4">Baño de Lujo</span></div></div>
+    <div class="gi"><img id="g5" src="" class="gi-img" alt="Tiling de baño"/><div class="gi-ov"><span class="gi-tag" data-i18n="gt5">Tiling & Mármol</span></div></div>
+    <div class="gi"><img id="g6" src="" class="gi-img" alt="Superficie de mármol"/><div class="gi-ov"><span class="gi-tag" data-i18n="gt6">Superficie Calacatta</span></div></div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section id="booking">
+  <div class="container">
+    <div class="row mb-5">
+      <div class="col-lg-6 fu">
+        <p class="ey" data-i18n="bk_ey">Agenda tu Visita</p>
+        <h2 class="stitle" data-i18n="bk_title">Reserva tu cita<br><i>online</i> — 24/7</h2>
+      </div>
+      <div class="col-lg-5 offset-lg-1 d-flex align-items-end fu d2">
+        <p class="sbody" data-i18n="bk_sub">Agenda una consulta en nuestro showroom o una visita para tu proyecto. Topes Chimelis confirmará tu cita solicitada.</p>
+      </div>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-8 fu">
+        <div class="bk-wrap">
+          <!-- STEP TABS -->
+          <div class="bk-steps">
+            <div class="bk-step-tab active" id="tab1">
+              <div class="bk-step-num">01</div>
+              <div class="bk-step-lbl" data-i18n="tab1">Servicio</div>
+            </div>
+            <div class="bk-step-tab" id="tab2">
+              <div class="bk-step-num">02</div>
+              <div class="bk-step-lbl" data-i18n="tab2">Fecha & Hora</div>
+            </div>
+            <div class="bk-step-tab" id="tab3">
+              <div class="bk-step-num">03</div>
+              <div class="bk-step-lbl" data-i18n="tab3">Tus Datos</div>
+            </div>
+            <div class="bk-step-tab" id="tab4">
+              <div class="bk-step-num">04</div>
+              <div class="bk-step-lbl" data-i18n="tab4">Confirmar</div>
+            </div>
+          </div>
+
+          <!-- PANEL 1: SERVICE -->
+          <div class="bk-panel active" id="p1">
+            <div class="bk-title" data-i18n="p1_title">¿Qué servicio necesitas?</div>
+            <div class="bk-sub" data-i18n="p1_sub">Selecciona el tipo de proyecto para tu consulta</div>
+            <div class="srv-sel-grid">
+              <div class="srv-opt" onclick="pickSrv(this,'Topes en Cuarzo & Superficie Sólida','Cotización según medidas')">
+                <div class="srv-opt-icon">🪨</div>
+                <div><div class="srv-opt-name" data-i18n="so1">Topes de Cuarzo</div><div class="srv-opt-price" data-i18n="so1p">Cotización según medidas</div></div>
+                <div class="srv-opt-check"></div>
+              </div>
+              <div class="srv-opt" onclick="pickSrv(this,'Muebles de Baño PVC','Desde $450')">
+                <div class="srv-opt-icon">🚿</div>
+                <div><div class="srv-opt-name" data-i18n="so2">Muebles de Baño</div><div class="srv-opt-price" data-i18n="so2p">Desde $450</div></div>
+                <div class="srv-opt-check"></div>
+              </div>
+              <div class="srv-opt" onclick="pickSrv(this,'Cocinas & Closets PVC','Cotización según proyecto')">
+                <div class="srv-opt-icon">🍳</div>
+                <div><div class="srv-opt-name" data-i18n="so3">Cocinas & Closets PVC</div><div class="srv-opt-price" data-i18n="so3p">Cotización según proyecto</div></div>
+                <div class="srv-opt-check"></div>
+              </div>
+              <div class="srv-opt" onclick="pickSrv(this,'Tiling & Instalación de Pisos','Cotización por pie²')">
+                <div class="srv-opt-icon">🔲</div>
+                <div><div class="srv-opt-name" data-i18n="so4">Tiling & Pisos</div><div class="srv-opt-price" data-i18n="so4p">Cotización por pie²</div></div>
+                <div class="srv-opt-check"></div>
+              </div>
+            </div>
+            <div class="bk-nav">
+              <button class="btn-g" onclick="goPanel(2)" id="p1next" disabled style="opacity:0.4;" data-i18n="btn_next">Continuar →</button>
+            </div>
+          </div>
+
+          <!-- PANEL 2: DATE & TIME -->
+          <div class="bk-panel" id="p2">
+            <div class="bk-title" data-i18n="p2_title">Selecciona fecha y hora</div>
+            <div class="bk-sub" data-i18n="p2_sub">Topes Chimelis confirmará tu cita solicitada</div>
+            <div id="srv-bar" style="background:var(--gold-dim);border:1px solid var(--gold-border);padding:13px 18px;margin-bottom:24px;display:flex;justify-content:space-between;align-items:center;">
+              <span id="srv-bar-name" style="font-size:14px;font-weight:500;color:var(--white);">—</span>
+              <span id="srv-bar-price" style="font-family:'Libre Baskerville',serif;font-size:16px;color:var(--gold);">—</span>
+            </div>
+            <!-- Calendar -->
+            <div class="cal-nav">
+              <button class="cal-arrow" onclick="prevMonth()"><i class="bi bi-chevron-left"></i></button>
+              <div class="cal-month-label" id="cal-month-lbl">—</div>
+              <button class="cal-arrow" onclick="nextMonth()"><i class="bi bi-chevron-right"></i></button>
+            </div>
+            <div class="cal-grid" id="cal-grid"></div>
+            <div class="cal-note" data-i18n="cal_note">Todos los horarios son en Hora de Puerto Rico</div>
+            <div id="time-wrap" style="display:none;">
+              <div class="time-head" data-i18n="time_head">Horarios disponibles</div>
+              <div class="time-grid" id="time-grid"></div>
+            </div>
+            <div class="bk-nav">
+              <button class="btn-back" onclick="goPanel(1)" data-i18n="btn_back">← Atrás</button>
+              <button class="btn-g" onclick="goPanel(3)" id="p2next" disabled style="opacity:0.4;" data-i18n="btn_next">Continuar →</button>
+            </div>
+          </div>
+
+          <!-- PANEL 3: DETAILS -->
+          <div class="bk-panel" id="p3">
+            <div class="bk-title" data-i18n="p3_title">Tus datos de contacto</div>
+            <div class="bk-sub" data-i18n="p3_sub">Para confirmar tu cita necesitamos la siguiente información</div>
+            <div id="srv-bar2" style="background:var(--gold-dim);border:1px solid var(--gold-border);padding:13px 18px;margin-bottom:24px;display:flex;justify-content:space-between;align-items:center;">
+              <span id="sb2-name" style="font-size:13px;font-weight:500;color:var(--white);">—</span>
+              <span id="sb2-dt" style="font-size:13px;color:var(--muted);">—</span>
+            </div>
+            <div class="row g-3">
+              <div class="col-md-6"><label class="fl" data-i18n="f_name">Nombre completo</label><input type="text" class="fi" id="f-name" placeholder="Juan Rodríguez"></div>
+              <div class="col-md-6"><label class="fl" data-i18n="f_phone">Teléfono / WhatsApp</label><input type="text" class="fi" id="f-phone" placeholder="+1 (787) 000-0000"></div>
+              <div class="col-12"><label class="fl" data-i18n="f_email">Correo electrónico</label><input type="email" class="fi" id="f-email" placeholder="juan@email.com"></div>
+              <div class="col-12"><label class="fl" data-i18n="f_notes">Describe tu proyecto (opcional)</label><textarea class="fi" id="f-notes" placeholder="Medidas aproximadas, colores preferidos, tipo de tile, etc..."></textarea></div>
+            </div>
+            <div class="bk-nav">
+              <button class="btn-back" onclick="goPanel(2)" data-i18n="btn_back">← Atrás</button>
+              <button class="btn-g" onclick="goPanel(4)" data-i18n="btn_next">Continuar →</button>
+            </div>
+          </div>
+
+          <!-- PANEL 4: CONFIRM -->
+          <div class="bk-panel" id="p4">
+            <div class="bk-title" data-i18n="p4_title">Confirma tu cita</div>
+            <div class="bk-sub" data-i18n="p4_sub">Revisa los detalles antes de enviar tu solicitud</div>
+            <div class="sum-card">
+              <div class="sum-row"><span class="sum-l" data-i18n="sum_srv">Servicio</span><span class="sum-v" id="sum-srv">—</span></div>
+              <div class="sum-row"><span class="sum-l" data-i18n="sum_date">Fecha</span><span class="sum-v" id="sum-date">—</span></div>
+              <div class="sum-row"><span class="sum-l" data-i18n="sum_time">Hora</span><span class="sum-v" id="sum-time">—</span></div>
+              <div class="sum-row"><span class="sum-l" data-i18n="sum_name">Nombre</span><span class="sum-v" id="sum-name">—</span></div>
+              <div class="sum-row total"><span class="sum-l" data-i18n="sum_status">Estado</span><span class="sum-v" id="sum-status" style="color:var(--gold);font-size:14px;font-family:'Tenor Sans',sans-serif;letter-spacing:0.08em;" data-i18n="status_pending">Pendiente de Confirmación</span></div>
+            </div>
+            <p style="font-size:12px;color:var(--muted);margin-top:14px;line-height:1.7;" data-i18n="sum_note">Topes Chimelis revisará tu solicitud y confirmará la cita. Recibirás una llamada o mensaje de WhatsApp.</p>
+            <div class="bk-nav">
+              <button class="btn-back" onclick="goPanel(3)" data-i18n="btn_back">← Atrás</button>
+              <button class="btn-g" onclick="confirmBk()" data-i18n="btn_confirm"><i class="bi bi-check2-circle"></i> Enviar Solicitud</button>
+            </div>
+          </div>
+
+          <!-- CONFIRMED -->
+          <div class="confirmed" id="confirmed">
+            <div class="conf-icon"><i class="bi bi-check-lg"></i></div>
+            <div class="conf-title" data-i18n="conf_title">¡Solicitud Enviada!</div>
+            <p style="color:var(--on-dark);font-size:14px;max-width:380px;margin:0 auto 28px;line-height:1.8;" data-i18n="conf_sub">Topes Chimelis revisará tu solicitud y se pondrá en contacto contigo por teléfono o WhatsApp para confirmar la cita.</p>
+            <button class="btn-g" onclick="resetBk()" data-i18n="conf_new">Nueva Solicitud</button>
+          </div>
+        </div>
+        <div class="wa-cta">
+          <div class="wa-cta-txt" data-i18n="wa_txt">¿Prefieres WhatsApp?</div>
+          <a href="https://wa.me/17873669450" class="btn-wa" target="_blank"><i class="bi bi-whatsapp"></i> <span data-i18n="wa_btn">Escribir ahora</span></a>
+        </div>
+      </div>
+      <div class="col-lg-4 fu d2" style="display:flex;flex-direction:column;gap:0;">
+        <div class="bk-info">
+          <div class="bk-info-title" data-i18n="bki_title">¿Por qué Topes Chimelis?</div>
+          <div class="bkwhy">
+            <div class="bkwhy-icon"><i class="bi bi-award"></i></div>
+            <div><div class="bkwhy-t" data-i18n="bw1t">9 años de experiencia</div><div class="bkwhy-d" data-i18n="bw1d">Desde 2016 transformando hogares en Puerto Rico con calidad y dedicación.</div></div>
+          </div>
+          <div class="bkwhy">
+            <div class="bkwhy-icon"><i class="bi bi-shop"></i></div>
+            <div><div class="bkwhy-t" data-i18n="bw2t">Showroom en Vega Baja</div><div class="bkwhy-d" data-i18n="bw2d">Visita y ve la mercancía en persona. Disponible para llevar el mismo día.</div></div>
+          </div>
+          <div class="bkwhy">
+            <div class="bkwhy-icon"><i class="bi bi-tools"></i></div>
+            <div><div class="bkwhy-t" data-i18n="bw3t">Instalación incluida</div><div class="bkwhy-d" data-i18n="bw3d">Nuestro equipo se encarga de la medición, fabricación e instalación.</div></div>
+          </div>
+          <div class="bkwhy">
+            <div class="bkwhy-icon"><i class="bi bi-grid-3x3-gap"></i></div>
+            <div><div class="bkwhy-t" data-i18n="bw4t">Tiling especializado</div><div class="bkwhy-d" data-i18n="bw4d">Trae el tile que quieres o escoge entre nuestra colección de mármol y porcelana.</div></div>
+          </div>
+        </div>
+        <div style="background:var(--navy3);border:1px solid var(--border);padding:28px;margin-top:16px;">
+          <div style="font-family:'Tenor Sans',sans-serif;font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:18px;" data-i18n="ct_title">Contacto Directo</div>
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <div style="display:flex;gap:12px;align-items:flex-start;">
+              <i class="bi bi-telephone-fill" style="color:var(--gold);font-size:15px;margin-top:2px;flex-shrink:0;"></i>
+              <div><div style="font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:3px;font-family:'Tenor Sans',sans-serif;">Teléfonos</div><div style="font-size:14px;color:var(--cream);">787-366-9450<br>787-858-5484</div></div>
+            </div>
+            <div style="display:flex;gap:12px;align-items:flex-start;">
+              <i class="bi bi-envelope-fill" style="color:var(--gold);font-size:15px;margin-top:2px;flex-shrink:0;"></i>
+              <div><div style="font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:3px;font-family:'Tenor Sans',sans-serif;">Email</div><div style="font-size:13px;color:var(--cream);">chimelistopes@gmail.com</div></div>
+            </div>
+            <div style="display:flex;gap:12px;align-items:flex-start;">
+              <i class="bi bi-geo-alt-fill" style="color:var(--gold);font-size:15px;margin-top:2px;flex-shrink:0;"></i>
+              <div><div style="font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:3px;font-family:'Tenor Sans',sans-serif;" data-i18n="addr_l">Dirección</div><div style="font-size:13px;color:var(--cream);">Carr 2 km 42.6 Bo Algarrobo,<br>Vega Baja, Puerto Rico</div></div>
+            </div>
+            <div style="display:flex;gap:12px;align-items:flex-start;">
+              <i class="bi bi-clock-fill" style="color:var(--gold);font-size:15px;margin-top:2px;flex-shrink:0;"></i>
+              <div><div style="font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:3px;font-family:'Tenor Sans',sans-serif;" data-i18n="hrs_l">Horario</div><div style="font-size:13px;color:var(--cream);" data-i18n="hrs_v">Lun–Sáb: 8am – 5pm</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SHOWROOM -->
+<section id="showroom">
+  <div class="container shc">
+    <p class="ey" style="justify-content:center;" data-i18n="sh_ey">Visita Nuestro Showroom</p>
+    <h2 class="sh-title">Mercancía <i>lista</i><br>para llevar</h2>
+    <p class="sh-sub" data-i18n="sh_sub">Ven a nuestro showroom en Vega Baja y encuentra topes, muebles de baño, cocinas y tiles disponibles de inmediato. Sin esperas, sin demoras.</p>
+    <div class="sh-details">
+      <div class="shd"><div class="shd-icon"><i class="bi bi-geo-alt-fill"></i></div><div class="shd-lbl" data-i18n="sd1l">Ubicación</div><div class="shd-val">Carr 2 km 42.6, Vega Baja</div></div>
+      <div class="shd"><div class="shd-icon"><i class="bi bi-telephone-fill"></i></div><div class="shd-lbl" data-i18n="sd2l">Teléfonos</div><div class="shd-val">787-366-9450 · 787-858-5484</div></div>
+      <div class="shd"><div class="shd-icon"><i class="bi bi-clock-fill"></i></div><div class="shd-lbl" data-i18n="sd3l">Horario</div><div class="shd-val" data-i18n="sd3v">Lun–Sáb 8am–5pm</div></div>
+    </div>
+    <a href="#booking" class="btn-g" data-i18n="sh_btn"><i class="bi bi-calendar-check"></i> Agendar Visita al Showroom</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="row gy-4 align-items-start">
+      <div class="col-md-4">
+        <div class="ft-n">Topes <span>Chimelis</span></div>
+        <div class="ft-sub" data-i18n="ft_sub">y Más — Vega Baja, Puerto Rico 🇵🇷</div>
+        <p style="font-size:13px;color:var(--muted);margin-top:14px;line-height:1.7;max-width:260px;" data-i18n="ft_desc">Expertos en topes, cocinas, baños, closets y tiling en Puerto Rico desde 2016.</p>
+      </div>
+      <div class="col-md-4">
+        <ul class="ft-links">
+          <li><a href="#about" data-i18n="n1">Nosotros</a></li>
+          <li><a href="#services" data-i18n="n2">Servicios</a></li>
+          <li><a href="#gallery" data-i18n="n3">Proyectos</a></li>
+          <li><a href="#booking" data-i18n="n4">Citas</a></li>
+          <li><a href="#showroom" data-i18n="sh_ey">Showroom</a></li>
+        </ul>
+      </div>
+      <div class="col-md-4 text-md-end">
+        <div class="ft-soc">
+          <a href="https://www.facebook.com/TopesChimelis" target="_blank"><i class="bi bi-facebook"></i></a>
+          <a href="https://wa.me/17873669450" target="_blank"><i class="bi bi-whatsapp"></i></a>
+          <a href="tel:+17873669450"><i class="bi bi-telephone-fill"></i></a>
+        </div>
+        <div style="margin-top:12px;">
+          <div class="ft-cp">787-366-9450 · 787-858-5484</div>
+          <div class="ft-cp" style="margin-top:4px;">chimelistopes@gmail.com</div>
+        </div>
+      </div>
+    </div>
+    <hr class="ft-hr"/>
+    <div class="d-flex justify-content-between flex-wrap gap-2">
+      <div class="ft-cp" data-i18n="ft_copy">© 2025 Topes Chimelis y Más. Todos los derechos reservados.</div>
+      <div class="ft-cp" data-i18n="ft_made">Diseñado para Puerto Rico 🇵🇷</div>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="image.js"></script>
+<script>
+// ── INJECT PHOTOS ──
+// Premium Unsplash for hero, about, services (sharp, high quality)
+// Real Chimelis photos only in gallery (proves the actual work)
+const PREMIUM = {
+  hero:    'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=1920&q=95&fit=crop',
+  about1:  'https://images.unsplash.com/photo-1600489000022-c2086d79f9d4?w=900&q=90&fit=crop',
+  about2:  'https://images.unsplash.com/photo-1484154218962-a197022b5858?w=600&q=90&fit=crop',
+  svc1:    'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=700&q=88&fit=crop',
+  svc2:    'https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=700&q=88&fit=crop',
+  svc3:    'https://images.unsplash.com/photo-1556909172-54557c7e4fb7?w=700&q=88&fit=crop',
+  svc4:    'https://images.unsplash.com/photo-1584622781564-1d987f7333c1?w=700&q=88&fit=crop',
+};
+
+window.addEventListener('DOMContentLoaded',()=>{
+  // HERO — premium dark kitchen, full bleed sharp
+  document.getElementById('hbg').style.backgroundImage=`url(${PREMIUM.hero})`;
+  setTimeout(()=>document.getElementById('hbg').classList.add('loaded'),100);
+
+  // ABOUT — premium high res kitchen + countertop detail
+  document.getElementById('ab-img-main').src=PREMIUM.about1;
+  document.getElementById('ab-img-over').src=PREMIUM.about2;
+
+  // SERVICES — all premium sharp photos
+  document.getElementById('sc-img1').src=PREMIUM.svc1;
+  document.getElementById('sc-img2').src=PREMIUM.svc2;
+  document.getElementById('sc-img3').src=PREMIUM.svc3;
+  // svc4 is already inline Unsplash in the HTML
+
+  // GALLERY — their REAL work photos (this is where authenticity matters)
+  document.getElementById('g1').src=IMGS.kitchen3;
+  document.getElementById('g2').src=IMGS.kitchen1;
+  document.getElementById('g3').src=IMGS.kitchen2;
+  document.getElementById('g4').src=IMGS.bath2;
+  document.getElementById('g5').src=IMGS.bath1;
+  document.getElementById('g6').src=IMGS.marble1;
+});
+
+// ── CURSOR ──
+const cur=document.getElementById('cur'),ring=document.getElementById('cur-r');
+document.addEventListener('mousemove',e=>{
+  cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px';
+  setTimeout(()=>{ring.style.left=e.clientX+'px';ring.style.top=e.clientY+'px';},65);
+});
+document.querySelectorAll('a,button').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.style.transform='translate(-50%,-50%) scale(2.5)';ring.style.transform='translate(-50%,-50%) scale(1.5)';});
+  el.addEventListener('mouseleave',()=>{cur.style.transform='translate(-50%,-50%) scale(1)';ring.style.transform='translate(-50%,-50%) scale(1)';});
+});
+
+// ── TRANSLATIONS ──
+const T={
+  es:{
+    loc:"Carr 2 km 42.6, Vega Baja, Puerto Rico",nsub:"y Más — Vega Baja, PR",
+    n1:"Nosotros",n2:"Servicios",n3:"Proyectos",n4:"Citas",n5:"Cotización",
+    hey:"Topes · Cocinas · Baños · Closets · Tiling",
+    h1:"Calidad",h2:"sin igual",h3:"en Puerto Rico",
+    htag:'"Nuestra calidad en los trabajos siempre es nuestro mejor servicio."',
+    hb1:"Agendar Cita",hb2:"Ver Proyectos →",hscroll:"Descubre más",
+    st1:"Años en el Mercado",st2:"Seguidores en Facebook",st3:"Calidad Garantizada",st4:"Orgullosamente Local",
+    mq1:"Topes de Cuarzo",mq2:"Superficie Sólida",mq3:"Muebles de Baño",mq4:"Cocinas PVC",mq5:"Tiling & Pisos",mq6:"Vega Baja, PR",
+    ab_ey:"Nuestra Historia",ab_title:"Expertos en transformar espacios desde 2016",
+    ab_q:'"Nuestra calidad en los trabajos siempre es nuestro mejor servicio — y eso nunca cambia."',
+    ab_body:"Somos expertos en todo tipo de trabajo de cocinas, baños y closets en PVC. Nuestra especialidad son los topes en cuarzo, superficie sólida y tiling de alta gama. Desde 2016 llevamos calidad y excelencia a cada hogar en Puerto Rico.",
+    ab_cta:"Agendar Cita →",yrs:"Años",
+    f1t:"Showroom Físico",f1d:"Visita nuestro showroom en Vega Baja. Mercancía lista para llevar el mismo día.",
+    f2t:"Amplio Inventario",f2d:"Topes, muebles de baño, closets, tiles y más en variedad de colores y estilos.",
+    f3t:"Instalación Profesional",f3d:"De la medición a la instalación final. Nuestro equipo se encarga de todo.",
+    sv_ey:"Especialidades",sv_title:"Lo que hacemos mejor",
+    sv_sub:"Cuatro especialidades bajo un mismo techo — calidad premium, instalación profesional y resultados que duran.",
+    s1n:"Topes en Cuarzo & Superficie Sólida",s1d:"Nuestra especialidad. Amplia variedad de colores y estilos. Instalación profesional incluida.",
+    s2n:"Muebles de Baño en PVC",s2d:"Muebles de baño en PVC en varios colores y estilos. Resistentes a la humedad y elegantes.",
+    s3n:"Cocinas & Closets en PVC",s3d:"Cocinas y closets en PVC de alta calidad. Diseños modernos y colores variados para cada hogar.",
+    s4n:"Tiling & Instalación de Pisos",s4d:"Instalación profesional de tiles para baños, cocinas y pisos. Trae tu diseño o escoge entre nuestra selección.",
+    scta:"Solicitar cotización",
+    gal_ey:"Proyectos Realizados",gal_title:"Nuestro trabajo habla por sí solo",
+    gal_sub:"Fotos reales de proyectos completados por nuestro equipo. Cada imagen es el trabajo de Topes Chimelis.",
+    gt1:"Cocina Completa",gt2:"Topes de Cuarzo",gt3:"Cocinas PVC",gt4:"Baño de Lujo",gt5:"Tiling & Mármol",gt6:"Superficie Calacatta",
+    bk_ey:"Agenda tu Visita",bk_title:"Reserva tu cita online — 24/7",
+    bk_sub:"Agenda una consulta en nuestro showroom o visita para tu proyecto. Topes Chimelis confirmará tu cita.",
+    tab1:"Servicio",tab2:"Fecha & Hora",tab3:"Tus Datos",tab4:"Confirmar",
+    p1_title:"¿Qué servicio necesitas?",p1_sub:"Selecciona el tipo de proyecto para tu consulta",
+    so1:"Topes de Cuarzo",so1p:"Cotización según medidas",
+    so2:"Muebles de Baño",so2p:"Desde $450",
+    so3:"Cocinas & Closets PVC",so3p:"Cotización según proyecto",
+    so4:"Tiling & Pisos",so4p:"Cotización por pie²",
+    btn_next:"Continuar →",btn_back:"Atrás",
+    p2_title:"Selecciona fecha y hora",p2_sub:"Topes Chimelis confirmará tu cita solicitada",
+    cal_note:"Todos los horarios son en Hora de Puerto Rico",
+    time_head:"Horarios disponibles",
+    p3_title:"Tus datos de contacto",p3_sub:"Para confirmar tu cita necesitamos la siguiente información",
+    f_name:"Nombre completo",f_phone:"Teléfono / WhatsApp",f_email:"Correo electrónico",f_notes:"Describe tu proyecto (opcional)",
+    p4_title:"Confirma tu cita",p4_sub:"Revisa los detalles antes de enviar tu solicitud",
+    sum_srv:"Servicio",sum_date:"Fecha",sum_time:"Hora",sum_name:"Nombre",sum_status:"Estado",
+    status_pending:"Pendiente de Confirmación",
+    sum_note:"Topes Chimelis revisará tu solicitud y confirmará la cita. Recibirás una llamada o WhatsApp.",
+    btn_confirm:"Enviar Solicitud",
+    conf_title:"¡Solicitud Enviada!",conf_sub:"Topes Chimelis revisará tu solicitud y se pondrá en contacto para confirmar la cita.",
+    conf_new:"Nueva Solicitud",
+    wa_txt:"¿Prefieres WhatsApp?",wa_btn:"Escribir ahora",
+    bki_title:"¿Por qué Topes Chimelis?",
+    bw1t:"9 años de experiencia",bw1d:"Desde 2016 transformando hogares en Puerto Rico con calidad y dedicación.",
+    bw2t:"Showroom en Vega Baja",bw2d:"Visita y ve la mercancía en persona. Disponible para llevar el mismo día.",
+    bw3t:"Instalación incluida",bw3d:"Nuestro equipo se encarga de la medición, fabricación e instalación.",
+    bw4t:"Tiling especializado",bw4d:"Trae el tile que quieres o escoge entre nuestra colección de mármol y porcelana.",
+    ct_title:"Contacto Directo",addr_l:"Dirección",hrs_l:"Horario",hrs_v:"Lun–Sáb: 8am – 5pm",
+    sh_ey:"Visita Nuestro Showroom",sh_sub:"Ven a nuestro showroom en Vega Baja y encuentra topes, muebles de baño, cocinas y tiles disponibles de inmediato.",
+    sh_btn:"Agendar Visita al Showroom",sd1l:"Ubicación",sd2l:"Teléfonos",sd3l:"Horario",sd3v:"Lun–Sáb 8am–5pm",
+    ft_sub:"y Más — Vega Baja, Puerto Rico 🇵🇷",ft_desc:"Expertos en topes, cocinas, baños, closets y tiling en Puerto Rico desde 2016.",
+    ft_copy:"© 2025 Topes Chimelis y Más. Todos los derechos reservados.",ft_made:"Diseñado para Puerto Rico 🇵🇷"
+  },
+  en:{
+    loc:"Carr 2 km 42.6, Vega Baja, Puerto Rico",nsub:"and More — Vega Baja, PR",
+    n1:"About",n2:"Services",n3:"Projects",n4:"Booking",n5:"Quote",
+    hey:"Countertops · Kitchens · Bathrooms · Closets · Tiling",
+    h1:"Quality",h2:"without equal",h3:"in Puerto Rico",
+    htag:'"Our quality in every job is always our best service."',
+    hb1:"Book Appointment",hb2:"View Projects →",hscroll:"Discover more",
+    st1:"Years in Business",st2:"Facebook Followers",st3:"Quality Guaranteed",st4:"Proudly Local",
+    mq1:"Quartz Countertops",mq2:"Solid Surface",mq3:"Bathroom Furniture",mq4:"PVC Kitchens",mq5:"Tiling & Floors",mq6:"Vega Baja, PR",
+    ab_ey:"Our Story",ab_title:"Experts in transforming spaces since 2016",
+    ab_q:'"Our quality in every job is always our best service — and that never changes."',
+    ab_body:"We are experts in all types of kitchen, bathroom and PVC closet work. Our specialty is quartz countertops, solid surface and premium tiling. Since 2016 we have brought quality and excellence to homes across Puerto Rico.",
+    ab_cta:"Book Appointment →",yrs:"Years",
+    f1t:"Physical Showroom",f1d:"Visit our showroom in Vega Baja. Merchandise available to take home the same day.",
+    f2t:"Large Inventory",f2d:"Countertops, bathroom furniture, closets, tiles and more in various colors and styles.",
+    f3t:"Professional Installation",f3d:"From measurement to final installation. Our team handles everything.",
+    sv_ey:"Specialties",sv_title:"What we do best",
+    sv_sub:"Four specialties under one roof — premium quality, professional installation and results that last.",
+    s1n:"Quartz & Solid Surface Countertops",s1d:"Our specialty. Wide variety of colors and styles. Professional installation included.",
+    s2n:"PVC Bathroom Furniture",s2d:"PVC bathroom furniture in various colors and styles. Moisture resistant and elegant.",
+    s3n:"PVC Kitchens & Closets",s3d:"High quality PVC kitchens and closets. Modern designs and varied colors for every home.",
+    s4n:"Tiling & Floor Installation",s4d:"Professional tile installation for bathrooms, kitchens and floors. Bring your design or choose from our marble and porcelain collection.",
+    scta:"Request a quote",
+    gal_ey:"Completed Projects",gal_title:"Our work speaks for itself",
+    gal_sub:"Real photos of completed projects by our team. Every image is the work of Topes Chimelis.",
+    gt1:"Complete Kitchen",gt2:"Quartz Countertops",gt3:"PVC Kitchens",gt4:"Luxury Bathroom",gt5:"Tiling & Marble",gt6:"Calacatta Surface",
+    bk_ey:"Schedule Your Visit",bk_title:"Book your appointment online — 24/7",
+    bk_sub:"Schedule a showroom consultation or project visit. Topes Chimelis will confirm your appointment.",
+    tab1:"Service",tab2:"Date & Time",tab3:"Your Details",tab4:"Confirm",
+    p1_title:"What service do you need?",p1_sub:"Select the type of project for your consultation",
+    so1:"Quartz Countertops",so1p:"Quote based on measurements",
+    so2:"Bathroom Furniture",so2p:"From $450",
+    so3:"PVC Kitchens & Closets",so3p:"Quote based on project",
+    so4:"Tiling & Floors",so4p:"Quote per sq ft",
+    btn_next:"Continue →",btn_back:"Back",
+    p2_title:"Select date and time",p2_sub:"Topes Chimelis will confirm your requested appointment",
+    cal_note:"All times are in Puerto Rico Time",
+    time_head:"Available time slots",
+    p3_title:"Your contact details",p3_sub:"We need your information to confirm your appointment",
+    f_name:"Full name",f_phone:"Phone / WhatsApp",f_email:"Email address",f_notes:"Describe your project (optional)",
+    p4_title:"Confirm your appointment",p4_sub:"Review details before submitting",
+    sum_srv:"Service",sum_date:"Date",sum_time:"Time",sum_name:"Name",sum_status:"Status",
+    status_pending:"Pending Confirmation",
+    sum_note:"Topes Chimelis will review your request and confirm by phone or WhatsApp.",
+    btn_confirm:"Submit Request",
+    conf_title:"Request Submitted!",conf_sub:"Topes Chimelis will review your request and contact you to confirm the appointment.",
+    conf_new:"New Request",
+    wa_txt:"Prefer WhatsApp?",wa_btn:"Message us now",
+    bki_title:"Why Topes Chimelis?",
+    bw1t:"9 years of experience",bw1d:"Since 2016 transforming homes in Puerto Rico with quality and dedication.",
+    bw2t:"Showroom in Vega Baja",bw2d:"Visit and see the merchandise in person. Available to take home the same day.",
+    bw3t:"Installation included",bw3d:"Our team handles measurement, fabrication and installation.",
+    bw4t:"Specialized tiling",bw4d:"Bring the tile you want or choose from our marble and porcelain collection.",
+    ct_title:"Direct Contact",addr_l:"Address",hrs_l:"Hours",hrs_v:"Mon–Sat: 8am – 5pm",
+    sh_ey:"Visit Our Showroom",sh_sub:"Come to our showroom in Vega Baja and find countertops, bathroom furniture, kitchens and tiles available immediately.",
+    sh_btn:"Schedule Showroom Visit",sd1l:"Location",sd2l:"Phone Numbers",sd3l:"Hours",sd3v:"Mon–Sat 8am–5pm",
+    ft_sub:"and More — Vega Baja, Puerto Rico 🇵🇷",ft_desc:"Experts in countertops, kitchens, bathrooms, closets and tiling in Puerto Rico since 2016.",
+    ft_copy:"© 2025 Topes Chimelis y Más. All rights reserved.",ft_made:"Designed for Puerto Rico 🇵🇷"
+  }
+};
+function setLang(lang){
+  document.getElementById('btn-es').classList.toggle('active',lang==='es');
+  document.getElementById('btn-en').classList.toggle('active',lang==='en');
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const k=el.getAttribute('data-i18n');
+    if(T[lang][k]!==undefined) el.textContent=T[lang][k];
+  });
+  document.documentElement.lang=lang;
+}
+
+// ── BOOKING SYSTEM ──
+let bk={srv:'',price:'',date:'',time:''};
+let calYear,calMonth;
+const taken=['9:30 AM','1:00 PM','3:00 PM'];
+
+function pickSrv(el,name,price){
+  document.querySelectorAll('.srv-opt').forEach(o=>{ o.classList.remove('picked'); o.querySelector('.srv-opt-check').textContent=''; });
+  el.classList.add('picked');
+  el.querySelector('.srv-opt-check').textContent='✓';
+  bk.srv=name; bk.price=price;
+  const btn=document.getElementById('p1next');
+  btn.disabled=false; btn.style.opacity='1';
+}
+
+function goPanel(n){
+  document.querySelectorAll('.bk-panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('p'+n).classList.add('active');
+  ['tab1','tab2','tab3','tab4'].forEach((id,i)=>{
+    const t=document.getElementById(id);
+    t.classList.remove('active','done');
+    if(i+1<n) t.classList.add('done');
+    else if(i+1===n) t.classList.add('active');
+  });
+  if(n===2){
+    document.getElementById('srv-bar-name').textContent=bk.srv;
+    document.getElementById('srv-bar-price').textContent=bk.price;
+    initCal();
+  }
+  if(n===3){
+    document.getElementById('sb2-name').textContent=bk.srv;
+    document.getElementById('sb2-dt').textContent=bk.date+' · '+bk.time;
+  }
+  if(n===4){
+    document.getElementById('sum-srv').textContent=bk.srv;
+    document.getElementById('sum-date').textContent=bk.date;
+    document.getElementById('sum-time').textContent=bk.time;
+    document.getElementById('sum-name').textContent=document.getElementById('f-name').value||'—';
+  }
+}
+
+function initCal(){
+  const now=new Date();
+  calYear=now.getFullYear(); calMonth=now.getMonth();
+  renderCal();
+}
+function prevMonth(){ calMonth--; if(calMonth<0){calMonth=11;calYear--;} renderCal(); }
+function nextMonth(){ calMonth++; if(calMonth>11){calMonth=0;calYear++;} renderCal(); }
+
+function renderCal(){
+  const months=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+  const monthsEN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const isEN=document.getElementById('btn-en').classList.contains('active');
+  document.getElementById('cal-month-lbl').textContent=(isEN?monthsEN[calMonth]:months[calMonth])+' '+calYear;
+  const grid=document.getElementById('cal-grid');
+  grid.innerHTML='';
+  const days=isEN?['Sun','Mon','Tue','Wed','Thu','Fri','Sat']:['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+  days.forEach(d=>{const e=document.createElement('div');e.className='cal-dl';e.textContent=d;grid.appendChild(e);});
+  const today=new Date();
+  const firstDay=new Date(calYear,calMonth,1).getDay();
+  const daysInMonth=new Date(calYear,calMonth+1,0).getDate();
+  for(let i=0;i<firstDay;i++){const e=document.createElement('div');e.className='cal-cell emp';grid.appendChild(e);}
+  for(let d=1;d<=daysInMonth;d++){
+    const e=document.createElement('div');e.className='cal-cell';e.textContent=d;
+    const cellDate=new Date(calYear,calMonth,d);
+    const dow=cellDate.getDay();
+    const isPast=calYear<today.getFullYear()||(calYear===today.getFullYear()&&calMonth<today.getMonth())||(calYear===today.getFullYear()&&calMonth===today.getMonth()&&d<today.getDate());
+    if(isPast||dow===0){e.classList.add('dis');}
+    else{
+      if(calYear===today.getFullYear()&&calMonth===today.getMonth()&&d===today.getDate()) e.classList.add('tod');
+      e.onclick=()=>selectDate(e,d);
+    }
+    grid.appendChild(e);
+  }
+}
+
+function selectDate(el,d){
+  document.querySelectorAll('.cal-cell').forEach(c=>c.classList.remove('sel'));
+  el.classList.add('sel');
+  const months=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+  bk.date=d+' '+months[calMonth]+' '+calYear;
+  renderTimes();
+  document.getElementById('time-wrap').style.display='block';
+  checkP2();
+}
+
+function renderTimes(){
+  const slots=['8:00 AM','8:30 AM','9:00 AM','9:30 AM','10:00 AM','10:30 AM','11:00 AM','11:30 AM','12:00 PM','12:30 PM','1:00 PM','1:30 PM','2:00 PM','2:30 PM','3:00 PM','3:30 PM','4:00 PM','4:30 PM'];
+  const grid=document.getElementById('time-grid');
+  grid.innerHTML='';
+  slots.forEach(t=>{
+    const e=document.createElement('div');e.className='tslot';e.textContent=t;
+    if(taken.includes(t)) e.classList.add('tkn');
+    else e.onclick=()=>selTime(e,t);
+    grid.appendChild(e);
+  });
+}
+
+function selTime(el,t){
+  document.querySelectorAll('.tslot').forEach(s=>s.classList.remove('sel'));
+  el.classList.add('sel'); bk.time=t; checkP2();
+}
+
+function checkP2(){
+  const btn=document.getElementById('p2next');
+  if(bk.date&&bk.time){btn.disabled=false;btn.style.opacity='1';}
+}
+
+function confirmBk(){
+  document.querySelectorAll('.bk-panel').forEach(p=>{p.classList.remove('active');p.style.display='none';});
+  document.querySelector('.bk-steps').style.display='none';
+  document.getElementById('confirmed').style.display='block';
+}
+
+function resetBk(){
+  bk={srv:'',price:'',date:'',time:''};
+  document.querySelectorAll('.bk-panel').forEach(p=>{p.style.display='';p.classList.remove('active');});
+  document.querySelector('.bk-steps').style.display='flex';
+  document.getElementById('p1').classList.add('active');
+  document.getElementById('confirmed').style.display='none';
+  ['tab1','tab2','tab3','tab4'].forEach((id,i)=>{
+    const t=document.getElementById(id);t.classList.remove('active','done');
+    if(i===0)t.classList.add('active');
+  });
+}
+
+// ── NAVBAR ──
+window.addEventListener('scroll',()=>{document.getElementById('nav').classList.toggle('s',window.scrollY>80);});
+
+// ── SCROLL ANIMATIONS ──
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('v');});},{threshold:0.08});
+document.querySelectorAll('.fu').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
